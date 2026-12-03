@@ -17,7 +17,7 @@ public class Shadow : MonoBehaviour
 
     void Start()
     {
-        startingPos = transform.position;
+        startingPos = (Vector2)transform.position;
     }
 
     // Update is called once per frame
@@ -37,6 +37,7 @@ public class Shadow : MonoBehaviour
          Debug.DrawLine(startingPos, (playerPosRelativeToSelf * -1).normalized + startingPos, Color.red);
 
         transform.position = (playerPosRelativeToSelf * -1).normalized + startingPos;
+        
 
     }
 }
