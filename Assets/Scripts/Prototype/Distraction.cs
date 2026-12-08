@@ -22,8 +22,9 @@ public class Distraction : MonoBehaviour
     void Update()
     {
         //player.transform.position = flies[0].gameObject.GetComponent<Flies>().referencePoint;
+        Debug.Log(canCollect);
 
-        if (Vector2.Distance((Vector2)transform.position, (Vector2)player.transform.position) < collectDistance && minigameIsHappening)
+        if (Vector2.Distance((Vector2)transform.position, (Vector2)player.transform.position) < collectDistance && !minigameIsHappening)
         {
             if (canCollect && !minigameIsHappening)
             {
@@ -55,10 +56,16 @@ public class Distraction : MonoBehaviour
             }
         }
 
-        if (!FliesAreStillAlive)
+        if (!flies[0].activeInHierarchy && !flies[1].activeInHierarchy && !flies[2].activeInHierarchy && !flies[3].activeInHierarchy)
         {
             minigameScreen.SetActive(false);
             minigameIsHappening = false;
+            Debug.Log("asdf");
+        }
+        else
+        {
+            minigameIsHappening= true;
+            canCollect = false;
         }
     }
 }
