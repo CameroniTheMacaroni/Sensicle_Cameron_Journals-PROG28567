@@ -8,40 +8,67 @@ public class Distraction : MonoBehaviour
     public List<GameObject> flies;
     public GameObject player;
 
+    public Vector2 placeThatTheThingIsAt;
+
     public float collectDistance = 1;
     public bool minigameIsHappening;
     public bool FliesAreStillAlive;
     public bool canCollect;
+    public bool minigameJustEnded;
+    public bool stillInRange;
+
+    public bool testForRange;
 
     void Start()
     {
-        
+        placeThatTheThingIsAt = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        //player.transform.position = flies[0].gameObject.GetComponent<Flies>().referencePoint;
-        Debug.Log(canCollect);
 
-        if (Vector2.Distance((Vector2)transform.position, (Vector2)player.transform.position) < collectDistance && !minigameIsHappening)
+        if (Vector2.Distance(placeThatTheThingIsAt, (Vector2)player.transform.position) < collectDistance && !minigameIsHappening && minigameJustEnded)
         {
             if (canCollect && !minigameIsHappening)
             {
+                testForRange = true;
+                minigameJustEnded = false;
                 minigameScreen.SetActive(true);
                 minigameIsHappening = true;
-                canCollect = false;
 
                 for (int i = 0; i < flies.Count; i++)
                 {
                     flies[i].SetActive(true);
+                    //flies[i].GetComponent<Flies>().startMoving(placeThatTheThingIsAt);
                 }
             }
             
         }
-        else
+
+        stillInRange = Vector2.Distance(placeThatTheThingIsAt, (Vector2)player.transform.position) < collectDistance;
+        //Debug.Log(Vector2.Distance(placeThatTheThingIsAt, (Vector2)player.transform.position) + " " + placeThatTheThingIsAt + " " + (Vector2)player.transform.position);
+
+        //if (stillInRange && minigameJustEnded)
+        //{
+        //    canCollect = false;
+        //}
+        //else
+        //{
+        //    canCollect = true;
+        //}
+
+        if (testForRange)
         {
-            canCollect = true;
+            if (stillInRange)
+            {
+                canCollect = false;
+            }
+            else
+            {
+                canCollect = true;
+                testForRange = false;
+            }
         }
 
         if (minigameIsHappening)
@@ -60,12 +87,11 @@ public class Distraction : MonoBehaviour
         {
             minigameScreen.SetActive(false);
             minigameIsHappening = false;
-            Debug.Log("asdf");
+            minigameJustEnded = true;
         }
         else
         {
             minigameIsHappening= true;
-            canCollect = false;
         }
     }
 }

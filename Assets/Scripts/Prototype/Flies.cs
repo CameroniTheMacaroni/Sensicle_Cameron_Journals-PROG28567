@@ -19,13 +19,14 @@ public class Flies : MonoBehaviour
 
     void Start()
     {
-        referencePoint = transform.position;
-        startMoving();
+        referencePoint = player.transform.position;
+        startMoving(referencePoint);
     }
 
     
     void Update()
     {
+        referencePoint = player.transform.position;
         mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
         if (isFacingRight)
@@ -50,12 +51,16 @@ public class Flies : MonoBehaviour
         {
             this.gameObject.SetActive(false);
         }
+
+        Vector3 newPos = transform.position;
+        newPos.z = -2;
+        transform.position = newPos;
     }
 
-    public void startMoving()
+    public void startMoving(Vector3 point)
     {
         startPos = new Vector2(Random.Range(cameraWidth * -1, cameraWidth), Random.Range(cameraHeight * -1, cameraHeight));
         isFacingRight = true;
-        transform.position = (Vector3) startPos + referencePoint;
+        transform.position = (Vector3) startPos + point;
     }
 }
